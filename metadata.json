@@ -1,0 +1,6 @@
+{
+  "name": "Juvrrículo – SEJUVIR Carutapera | Banco de Talentos & Vagas",
+  "description": "Plataforma oficial da Secretaria Municipal de Juventude e Igualdade Racial (SEJUVIR) da Prefeitura de Carutapera - MA. Cadastre seu currículo com foto, baixe em PDF e conecte-se ao banco de talentos municipal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

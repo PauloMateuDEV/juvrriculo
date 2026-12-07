@@ -1,11 +1,21 @@
-<div align="center">
+# JUVrrículo – SEJUVIR Carutapera
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Portal municipal de currículos, banco de talentos e mural de vagas da Secretaria Municipal de Juventude (SEJUVIR) de Carutapera - MA, operando **100% no Firebase** (Firebase Authentication com Login Google e Cloud Firestore).
 
-  <h1>Built with AI Studio</h2>
+## Executar Localmente
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+**Pré-requisitos:** Node.js 22+
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+3. Verifique a saúde do servidor e do Firestore em `http://localhost:3000/api/health`.
 
-</div>
+## Produção e Netlify
+
+Veja o guia de deploy em [DEPLOY_NETLIFY.md](DEPLOY_NETLIFY.md).

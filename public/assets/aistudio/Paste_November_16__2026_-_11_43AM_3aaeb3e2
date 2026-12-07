@@ -1,0 +1,1762 @@
+
+# PROMPT MESTRE DE REDESIGN E MODERNIZAÇÃO
+## SEJUVIR DIGITAL 2.0
+### Sistema Integrado de Gestão da Juventude e Atendimento ao Cidadão
+
+## 1. OBJETIVO PRINCIPAL
+
+Realize uma modernização completa da interface, da navegação e da experiência do usuário do sistema SEJUVIR DIGITAL.
+
+O sistema deverá ter uma experiência semelhante à de plataformas modernas de agendamento, como o Agendou (https://agendou.app.br/), mas com identidade visual própria, mais jovem, dinâmica, moderna e adequada à Secretaria Municipal de Juventude e Igualdade Racial de Carutapera.
+
+Quero transformar o SEJUVIR DIGITAL em uma plataforma que transmita:
+
+- Modernidade.
+- Juventude.
+- Tecnologia.
+- Organização.
+- Agilidade.
+- Profissionalismo.
+- Facilidade de utilização.
+- Inovação na administração pública.
+
+A plataforma deverá ser visualmente bonita, mas sem sacrificar sua funcionalidade.
+
+A prioridade será proporcionar uma experiência agradável tanto para os servidores quanto para os cidadãos que utilizarem os serviços.
+
+### ATENÇÃO: PRESERVAÇÃO DO SISTEMA EXISTENTE
+
+Esta é uma atualização do sistema existente.
+
+NÃO crie outro projeto.
+
+NÃO apague o banco de dados.
+
+NÃO remova cadastros.
+
+NÃO exclua funcionalidades já implementadas.
+
+NÃO altere informações armazenadas sem necessidade técnica.
+
+NÃO substitua integrações funcionais.
+
+A missão é **REORGANIZAR, MODERNIZAR E MELHORAR** a estrutura atual.
+
+Antes de modificar componentes, analise as rotas, o banco de dados, os módulos e os relacionamentos existentes.
+
+Preserve todas as funcionalidades institucionais anteriormente especificadas.
+
+---
+
+# 2. NOVA IDENTIDADE VISUAL
+
+O sistema deverá possuir a aparência de uma plataforma SaaS moderna, com design semelhante a aplicativos profissionais de organização, agendamento e gestão de clientes.
+
+Evite aparência de sistema governamental antigo.
+
+Quero uma interface moderna, limpa, agradável e visualmente marcante.
+
+## 2.1. PALETA DE CORES
+
+Utilizar uma combinação de azul vibrante, roxo e verde, mantendo o branco como cor predominante nas áreas de trabalho.
+
+### CORES PRINCIPAIS
+
+**Azul principal:** #4361EE
+
+Utilização:
+- Botões principais.
+- Links.
+- Seleções.
+- Elementos ativos.
+- Destaques.
+
+**Roxo moderno:** #7C3AED
+
+Utilização:
+- Elementos secundários.
+- Gráficos.
+- Categorias.
+- Destaques de inteligência artificial.
+
+**Verde moderno:** #10B981
+
+Utilização:
+- Confirmações.
+- Inscrições.
+- Presenças.
+- Status positivos.
+
+**Amarelo:** #F59E0B
+
+Utilização:
+- Alertas.
+- Pendências.
+- Informações importantes.
+
+**Vermelho:** #EF4444
+
+Utilização:
+- Cancelamentos.
+- Erros.
+- Atenção.
+
+**Fundo principal:** #F8FAFC
+
+**Cartões:** #FFFFFF
+
+**Texto principal:** #0F172A
+
+**Texto secundário:** #64748B
+
+**Bordas:** #E2E8F0
+
+### GRADIENTES
+
+Utilizar gradientes suaves em áreas selecionadas.
+
+Exemplo:
+
+Azul → Roxo.
+
+Aplicar em:
+
+- Banner inicial.
+- Página de boas-vindas.
+- Destaques institucionais.
+- Área de inteligência artificial.
+- Elementos selecionados.
+
+Não utilizar gradientes em todos os cartões.
+
+A aparência deverá ser elegante, sem excesso de cores.
+
+## 2.2. TIPOGRAFIA
+
+Utilizar fontes modernas.
+
+Preferência:
+
+**Plus Jakarta Sans**
+
+Alternativa:
+
+**Inter**
+
+Padrões:
+
+- Títulos grandes e marcantes.
+- Subtítulos claros.
+- Textos com boa legibilidade.
+- Números dos indicadores em destaque.
+- Botões com textos objetivos.
+
+Utilizar hierarquia tipográfica consistente.
+
+## 2.3. CARTÕES E COMPONENTES
+
+Criar cartões modernos com:
+
+- Bordas arredondadas.
+- Raio de 16 pixels.
+- Sombras suaves.
+- Espaçamento equilibrado.
+- Ícones coloridos.
+- Informações organizadas.
+
+Utilizar componentes com:
+
+- Efeitos sutis ao passar o mouse.
+- Animações discretas.
+- Transições suaves.
+- Indicadores visuais.
+- Estados de carregamento.
+- Mensagens de confirmação.
+
+Evitar animações exageradas ou que prejudiquem a utilização.
+
+---
+
+# 3. REORGANIZAÇÃO COMPLETA DO MENU
+
+O sistema atual possui muitos módulos.
+
+Quero que eles sejam reorganizados para evitar uma barra lateral excessivamente grande e confusa.
+
+A nova navegação deverá ser compacta, elegante e intuitiva.
+
+## MENU PRINCIPAL
+
+### 🏠 1. INÍCIO
+
+Página inicial do sistema.
+
+Apresentar:
+
+- Dashboard.
+- Indicadores.
+- Agenda do dia.
+- Próximas ações.
+- Atalhos rápidos.
+- Alertas importantes.
+
+### 📅 2. AGENDA E ATENDIMENTOS
+
+Submenus:
+
+- Agenda Geral.
+- Novo Agendamento.
+- Atendimentos.
+- Novo Atendimento.
+- Serviços.
+- Histórico de Atendimentos.
+
+### 👥 3. PESSOAS
+
+Submenus:
+
+- Todos os Cidadãos.
+- Novo Cadastro.
+- Interesses.
+- Segmentos.
+- Comunidades.
+
+### 🎯 4. PROJETOS E AÇÕES
+
+Submenus:
+
+- Projetos.
+- Ações.
+- Calendário de Ações.
+- Inscrições.
+- Controle de Presença.
+
+### 📊 5. PESQUISAS
+
+Submenus:
+
+- Todas as Pesquisas.
+- Nova Pesquisa.
+- Respostas.
+- Resultados.
+
+### 💬 6. COMUNICAÇÃO
+
+Submenus:
+
+- Central WhatsApp.
+- Campanhas.
+- Modelos de Mensagens.
+- Histórico de Envios.
+
+### 📈 7. INTELIGÊNCIA E RELATÓRIOS
+
+Submenus:
+
+- Indicadores.
+- Relatórios.
+- Análise de Interesses.
+- Análise Territorial.
+- Inteligência Artificial.
+- Exportações.
+
+### ⚙️ 8. ADMINISTRAÇÃO
+
+Submenus:
+
+- Servidores.
+- Usuários.
+- Permissões.
+- Configurações.
+- Auditoria.
+
+## COMPORTAMENTO DO MENU
+
+O menu deverá:
+
+1. Ficar fixo na lateral esquerda no desktop.
+2. Permitir recolher e expandir.
+3. Apresentar ícones modernos.
+4. Destacar o módulo selecionado.
+5. Exibir submenus somente quando necessário.
+6. Manter a navegação organizada.
+7. Adaptar-se automaticamente ao celular.
+
+Quando recolhido, mostrar apenas os ícones com indicação do nome ao passar o mouse ou receber foco.
+
+Adicionar uma barra de busca global no cabeçalho.
+
+**Importante:** não duplicar funcionalidades em diferentes submenus. Cada funcionalidade deve possuir uma rota principal.
+
+---
+
+# 4. NOVA PÁGINA INICIAL — DASHBOARD
+
+Quero que a página inicial seja uma das partes mais bonitas do sistema.
+
+Ela deverá apresentar uma visão rápida de tudo o que está acontecendo na Secretaria.
+
+## 4.1. CABEÇALHO
+
+Na parte superior, apresentar:
+
+**SEJUVIR DIGITAL**
+
+Abaixo:
+
+"Gestão inteligente da juventude."
+
+No lado direito:
+
+- Busca.
+- Notificações.
+- Data atual.
+- Perfil do servidor.
+- Menu de usuário.
+
+## 4.2. BANNER DE BOAS-VINDAS
+
+Criar um banner moderno com gradiente azul e roxo.
+
+Texto:
+
+**Olá! Bem-vindo ao SEJUVIR Digital 👋**
+
+"Organize atendimentos, acompanhe projetos e conecte a juventude às oportunidades."
+
+Adicionar dois botões:
+
+**+ Novo Atendimento**
+
+**+ Nova Ação**
+
+O banner deverá possuir elementos gráficos abstratos e discretos relacionados a tecnologia, juventude e conexão.
+
+Evitar fotografias aleatórias.
+
+## 4.3. CARTÕES DE INDICADORES
+
+Logo abaixo, criar seis cartões organizados em uma grade responsiva.
+
+### CARTÃO 1
+
+**Cidadãos Cadastrados**
+
+Ícone de pessoas.
+
+Número em destaque.
+
+Cor azul.
+
+### CARTÃO 2
+
+**Jovens Cadastrados**
+
+Ícone de juventude.
+
+Número em destaque.
+
+Cor roxa.
+
+### CARTÃO 3
+
+**Atendimentos Hoje**
+
+Ícone de atendimento.
+
+Número em destaque.
+
+Cor verde.
+
+### CARTÃO 4
+
+**Agendamentos**
+
+Ícone de calendário.
+
+Número em destaque.
+
+Cor azul.
+
+### CARTÃO 5
+
+**Ações Programadas**
+
+Ícone de evento.
+
+Número em destaque.
+
+Cor laranja.
+
+### CARTÃO 6
+
+**Pesquisas Respondidas**
+
+Ícone de gráfico.
+
+Número em destaque.
+
+Cor roxa.
+
+Os indicadores deverão apresentar dados reais.
+
+Quando o sistema estiver vazio, apresentar zero e uma mensagem apropriada.
+
+Não preencher indicadores com números fictícios.
+
+## 4.4. ÁREA CENTRAL DO DASHBOARD
+
+Dividir o conteúdo em duas colunas.
+
+### COLUNA ESQUERDA — AGENDA DO DIA
+
+Título:
+
+**📅 Agenda de Hoje**
+
+Exibir:
+
+- Horário.
+- Nome do cidadão.
+- Serviço.
+- Responsável.
+- Status.
+
+Cada agendamento deverá aparecer em um cartão compacto.
+
+Exemplo visual:
+
+09:00 | João Silva | Orientação Profissional
+
+10:00 | Maria Santos | Inscrição em Projeto
+
+11:00 | Pedro Costa | Atendimento Geral
+
+Esses nomes são somente exemplos de layout e não deverão ser inseridos na base real.
+
+Adicionar botão:
+
+**Ver Agenda Completa**
+
+### COLUNA DIREITA — PRÓXIMAS AÇÕES
+
+Título:
+
+**🚀 Próximas Ações**
+
+Exibir as próximas oficinas, cursos e eventos cadastrados.
+
+Cada atividade deverá mostrar:
+
+- Nome.
+- Data.
+- Horário.
+- Comunidade.
+- Número de inscrições.
+- Status.
+
+Adicionar botão:
+
+**Ver Todas as Ações**
+
+## 4.5. GRÁFICOS
+
+Na parte inferior, apresentar:
+
+**Gráfico 1 — Atendimentos dos últimos meses.**
+
+Gráfico de linhas.
+
+**Gráfico 2 — Interesses da Juventude.**
+
+Gráfico de barras horizontais.
+
+**Gráfico 3 — Participação nas Ações.**
+
+Gráfico de barras.
+
+**Gráfico 4 — Cidadãos por Comunidade.**
+
+Gráfico de rosca ou barras.
+
+Utilizar gráficos modernos e interativos.
+
+Ao clicar nos dados, permitir abrir a consulta filtrada correspondente, desde que o usuário possua permissão.
+
+---
+
+# 5. AGENDA — PRINCIPAL REFERÊNCIA NO AGENDOU
+
+A agenda deverá ser um dos elementos centrais do sistema.
+
+Quero uma experiência de agendamento simples, semelhante ao funcionamento de aplicativos modernos de reservas.
+
+## 5.1. VISUAL DA AGENDA
+
+Criar uma página com:
+
+- Calendário interativo.
+- Filtros.
+- Horários.
+- Atendimentos.
+- Responsáveis.
+- Status.
+
+### VISUALIZAÇÕES
+
+Criar botões:
+
+**Dia | Semana | Mês | Lista**
+
+A opção selecionada deverá ficar destacada.
+
+### CALENDÁRIO SEMANAL
+
+Exibir os dias da semana em colunas.
+
+Mostrar os horários na lateral.
+
+Cada atendimento aparecerá como um cartão no horário correspondente.
+
+### CARTÕES
+
+Cada cartão deverá apresentar:
+
+- Nome.
+- Serviço.
+- Horário.
+- Status.
+
+Utilizar cores suaves para identificar diferentes situações.
+
+### CORES
+
+Azul: Agendado.
+
+Verde: Confirmado.
+
+Roxo: Em atendimento.
+
+Cinza: Finalizado.
+
+Vermelho: Cancelado.
+
+Laranja: Não compareceu.
+
+### INTERAÇÃO
+
+Ao clicar em um agendamento, abrir uma janela lateral com:
+
+- Dados do cidadão.
+- Serviço.
+- Horário.
+- Responsável.
+- Situação.
+- Observações autorizadas.
+
+Botões:
+
+**Confirmar**
+
+**Iniciar Atendimento**
+
+**Reagendar**
+
+**Cancelar**
+
+**Ver Cadastro**
+
+### AGENDAMENTO RÁPIDO
+
+Adicionar botão destacado:
+
+**+ Novo Agendamento**
+
+O agendamento deverá acontecer em um formulário simples.
+
+Etapas:
+
+1. Selecionar cidadão.
+2. Selecionar serviço.
+3. Selecionar data.
+4. Selecionar horário.
+5. Confirmar.
+
+Apresentar uma barra de progresso.
+
+Evitar formulários muito longos em uma única página.
+
+Manter as verificações de disponibilidade e capacidade no servidor.
+
+---
+
+# 6. NOVO VISUAL DO CADASTRO DE CIDADÃOS
+
+Quero que o cadastro funcione como um CRM moderno.
+
+A tela deverá ser bonita, organizada e fácil de consultar.
+
+## 6.1. PÁGINA PRINCIPAL
+
+Título:
+
+**👥 Pessoas**
+
+Subtítulo:
+
+"Conheça, organize e acompanhe os cidadãos atendidos pela SEJUVIR."
+
+Adicionar:
+
+**+ Novo Cadastro**
+
+### BARRA DE PESQUISA
+
+Campo grande:
+
+"Pesquisar cidadão por nome, CPF, telefone ou código."
+
+### FILTROS
+
+Adicionar botões:
+
+- Todos.
+- Jovens.
+- Adultos.
+- Comunidades.
+- Interesses.
+- Mais filtros.
+
+## 6.2. TABELA MODERNA
+
+Criar uma tabela elegante.
+
+Colunas:
+
+- Cidadão.
+- Idade.
+- Comunidade.
+- Interesses.
+- Telefone.
+- Último atendimento.
+- Ações.
+
+### IDENTIFICAÇÃO VISUAL
+
+Exibir um avatar com as iniciais do nome.
+
+Exemplo:
+
+**JS — João Silva**
+
+Abaixo:
+
+"São Lourenço • 19 anos"
+
+Não exigir foto do cidadão.
+
+### INTERESSES
+
+Mostrar interesses como etiquetas coloridas.
+
+Exemplo:
+
+[Dança] [Música] [Fotografia]
+
+Se possuir muitos interesses, mostrar os três primeiros e um indicador:
+
++4 interesses.
+
+### AÇÕES RÁPIDAS
+
+Adicionar:
+
+- Ver Perfil.
+- Registrar Atendimento.
+- Agendar.
+- Editar.
+
+## 6.3. PERFIL INDIVIDUAL
+
+O perfil deverá ter a aparência de um CRM profissional.
+
+### CABEÇALHO
+
+Avatar.
+
+Nome.
+
+Idade.
+
+Comunidade.
+
+Telefone.
+
+Botões:
+
+**Novo Atendimento**
+
+**Agendar**
+
+**Editar Perfil**
+
+### INFORMAÇÕES RESUMIDAS
+
+Cartões:
+
+- Atendimentos.
+- Participações.
+- Projetos.
+- Próximos Agendamentos.
+
+### ABAS
+
+**Visão Geral**
+
+**Interesses**
+
+**Histórico**
+
+**Atendimentos**
+
+**Projetos**
+
+**Pesquisas**
+
+**Comunicações**
+
+### LINHA DO TEMPO
+
+Criar uma linha do tempo visual com os registros da pessoa.
+
+Exemplo de visualização:
+
+🟢 Participou de uma oficina.
+
+🔵 Realizou atendimento.
+
+🟣 Respondeu uma pesquisa.
+
+🟠 Inscreveu-se em projeto.
+
+O histórico deverá utilizar os registros reais já existentes no banco.
+
+---
+
+# 7. INTERESSES DA JUVENTUDE — VISUAL MODERNO
+
+Quero uma página visualmente atraente para organizar os interesses dos jovens.
+
+## 7.1. APRESENTAÇÃO POR CATEGORIAS
+
+Em vez de exibir somente uma lista extensa, criar cartões interativos.
+
+Exemplos:
+
+**🎭 Cultura e Artes**
+
+Dança, música, canto, teatro, fotografia e outros.
+
+**💻 Tecnologia**
+
+Inteligência artificial, informática, Canva, programação e outros.
+
+**📚 Educação**
+
+Leitura, ENEM, idiomas, cursos e outros.
+
+**💰 Empreendedorismo**
+
+Educação financeira, negócios, marketing e outros.
+
+**⚽ Esportes**
+
+Futebol, vôlei, corrida, artes marciais e outros.
+
+**🌱 Meio Ambiente**
+
+Sustentabilidade, reciclagem, agricultura e outros.
+
+**🤝 Participação Social**
+
+Liderança, políticas públicas, voluntariado e outros.
+
+## 7.2. FUNCIONALIDADES
+
+Ao selecionar uma categoria, mostrar os interesses cadastrados.
+
+Cada interesse deverá apresentar:
+
+- Nome.
+- Quantidade de cidadãos interessados.
+- Percentual correspondente ao universo selecionado.
+- Botão de visualizar participantes.
+
+### EXEMPLO
+
+**🎭 DANÇA**
+
+120 interessados.
+
+Botões:
+
+**Ver Interessados**
+
+**Criar Segmento**
+
+**Exportar Lista**
+
+Os valores deverão vir do banco, sem números fictícios.
+
+---
+
+# 8. SEGMENTAÇÃO — INTERFACE DE CRM
+
+Criar uma página especialmente organizada para consultar grupos de cidadãos.
+
+Nome:
+
+**🎯 Públicos e Segmentos**
+
+Subtítulo:
+
+"Encontre as pessoas certas para cada ação da Secretaria."
+
+## 8.1. PAINEL DE FILTROS
+
+Colocar uma área de filtros com:
+
+- Faixa etária.
+- Comunidade.
+- Interesse.
+- Escolaridade.
+- Situação profissional.
+- Participação anterior.
+
+Permitir filtros combinados.
+
+### AÇÕES
+
+Botões:
+
+**Aplicar Filtros**
+
+**Limpar**
+
+**Salvar Segmento**
+
+## 8.2. RESULTADOS
+
+Abaixo, mostrar:
+
+**Pessoas encontradas: XX**
+
+Apresentar uma tabela com os cidadãos correspondentes.
+
+### BOTÕES
+
+**Exportar Excel**
+
+**Exportar PDF**
+
+**Criar Comunicação**
+
+**Criar Lista**
+
+O botão de comunicação deverá abrir a central de WhatsApp com os filtros aplicados.
+
+Antes de enviar, verificar a elegibilidade dos destinatários e exigir revisão administrativa.
+
+---
+
+# 9. PESQUISAS — INTERFACE MAIS AGRADÁVEL
+
+O módulo de pesquisas deverá ter aparência semelhante a aplicativos modernos de criação de formulários.
+
+## 9.1. TELA PRINCIPAL
+
+Título:
+
+**📊 Pesquisas**
+
+Subtítulo:
+
+"Ouça a juventude e transforme respostas em oportunidades."
+
+Adicionar botão:
+
+**+ Criar Pesquisa**
+
+### CARTÕES DE PESQUISAS
+
+Cada pesquisa deverá aparecer em um cartão contendo:
+
+- Nome.
+- Descrição resumida.
+- Status.
+- Respostas recebidas.
+- Data.
+- Responsável.
+
+Ações:
+
+**Ver Resultados**
+
+**Editar**
+
+**Compartilhar**
+
+## 9.2. CRIADOR DE PESQUISAS
+
+Criar interface visual de edição de perguntas.
+
+Permitir:
+
+- Adicionar perguntas.
+- Reordenar.
+- Duplicar.
+- Tornar obrigatória.
+- Alterar tipo.
+- Configurar opções.
+- Visualizar formulário.
+
+Adicionar uma prévia do formulário durante a edição.
+
+Preservar as regras existentes para pesquisas anônimas, identificadas e versionamento.
+
+## 9.3. RESULTADOS
+
+Criar uma página semelhante a um painel analítico.
+
+Mostrar:
+
+- Total de respostas.
+- Taxa de participação, quando houver denominador válido.
+- Gráficos.
+- Rankings.
+- Distribuição territorial.
+- Respostas por faixa etária.
+
+Adicionar botões:
+
+**Baixar PDF**
+
+**Exportar Excel**
+
+As exportações deverão funcionar com os filtros e permissões selecionados.
+
+---
+
+# 10. PROJETOS E AÇÕES — NOVA EXPERIÊNCIA VISUAL
+
+Quero que a gestão de projetos seja mais bonita e fácil de utilizar.
+
+## 10.1. VISUALIZAÇÃO POR CARTÕES
+
+Cada projeto deverá possuir um cartão com:
+
+- Nome.
+- Categoria.
+- Descrição curta.
+- Responsável.
+- Status.
+- Quantidade de ações.
+- Quantidade de participantes únicos.
+
+### EXEMPLOS DE CATEGORIAS
+
+Cultura.
+
+Tecnologia.
+
+Educação.
+
+Esportes.
+
+Empreendedorismo.
+
+Igualdade Racial.
+
+## 10.2. VISUALIZAÇÕES
+
+Adicionar opções:
+
+**Cartões | Lista | Calendário**
+
+### CARTÕES
+
+Melhor visualização para projetos.
+
+### LISTA
+
+Melhor para administração.
+
+### CALENDÁRIO
+
+Melhor para organização de datas.
+
+## 10.3. PERFIL DO PROJETO
+
+Ao clicar, abrir:
+
+- Informações.
+- Objetivos.
+- Ações vinculadas.
+- Inscrições.
+- Participantes.
+- Resultados.
+- Relatórios.
+
+## 10.4. CRIAR NOVA AÇÃO
+
+Utilizar formulário dividido em etapas:
+
+**1. Informações**
+
+**2. Data e Local**
+
+**3. Público e Vagas**
+
+**4. Equipe e Recursos**
+
+**5. Revisão e Publicação**
+
+Adicionar barra de progresso.
+
+---
+
+# 11. CENTRAL DE WHATSAPP — VISUAL PROFISSIONAL
+
+Criar uma página de comunicação com aparência de aplicativo moderno de campanhas e mensagens.
+
+## 11.1. CABEÇALHO
+
+Título:
+
+**💬 Central de Comunicação**
+
+Subtítulo:
+
+"Conecte a juventude às oportunidades da SEJUVIR."
+
+## 11.2. INDICADORES
+
+Exibir:
+
+- Campanhas criadas.
+- Mensagens processadas.
+- Entregas confirmadas.
+- Falhas.
+
+## 11.3. ÁREA DE CAMPANHAS
+
+Apresentar campanhas em uma tabela moderna.
+
+Colunas:
+
+- Campanha.
+- Público.
+- Quantidade de destinatários.
+- Data.
+- Status.
+- Ações.
+
+## 11.4. CRIAR CAMPANHA
+
+Utilizar formulário com etapas:
+
+**Etapa 1 — Público**
+
+Selecionar segmento.
+
+**Etapa 2 — Mensagem**
+
+Criar ou escolher modelo.
+
+**Etapa 3 — Revisão**
+
+Visualizar mensagem e destinatários elegíveis.
+
+**Etapa 4 — Envio**
+
+Enviar mediante autorização e integração configurada.
+
+### PRÉ-VISUALIZAÇÃO
+
+Adicionar uma prévia visual semelhante à apresentação de uma mensagem de WhatsApp.
+
+A prévia deverá ajudar o servidor a conferir a mensagem.
+
+Não simular envio real.
+
+---
+
+# 12. PORTAL PÚBLICO — VISUAL JOVEM E ATRATIVO
+
+O portal destinado aos cidadãos deverá possuir uma experiência diferente do painel administrativo.
+
+O cidadão não deverá visualizar a complexidade dos módulos internos.
+
+Criar um portal moderno, colorido, intuitivo e acessível.
+
+## 12.1. PÁGINA INICIAL
+
+Cabeçalho:
+
+**SEJUVIR DIGITAL**
+
+**Sua conexão com novas oportunidades.**
+
+Texto:
+
+"Participe de projetos, descubra oficinas, compartilhe seus interesses e acompanhe as oportunidades da juventude de Carutapera."
+
+### BOTÕES PRINCIPAIS
+
+**Quero me cadastrar**
+
+**Ver oportunidades**
+
+**Agendar atendimento**
+
+## 12.2. SEÇÃO DE OPORTUNIDADES
+
+Título:
+
+**🚀 Oportunidades para você**
+
+Exibir as oficinas, cursos e atividades publicadas.
+
+Utilizar cartões com:
+
+- Categoria.
+- Nome.
+- Data.
+- Local.
+- Vagas.
+- Botão de inscrição.
+
+## 12.3. SEÇÃO DE INTERESSES
+
+Título:
+
+**🎯 O que você gosta de fazer?**
+
+Texto:
+
+"Queremos conhecer seus interesses para construir oportunidades que tenham a sua cara."
+
+Mostrar cartões:
+
+- Dança.
+- Música.
+- Tecnologia.
+- Esportes.
+- Fotografia.
+- Leitura.
+- Educação Financeira.
+- Outros.
+
+Adicionar botão:
+
+**Contar meus interesses**
+
+Esse botão deverá abrir o formulário correspondente.
+
+## 12.4. SEÇÃO DE AGENDAMENTO
+
+Título:
+
+**📅 Precisa de atendimento?**
+
+Texto:
+
+"Agende seu atendimento com a Secretaria de maneira simples e rápida."
+
+Botão:
+
+**Agendar agora**
+
+## 12.5. EXPERIÊNCIA MOBILE
+
+A página deverá funcionar muito bem em smartphones.
+
+Utilizar:
+
+- Botões grandes.
+- Textos curtos.
+- Navegação clara.
+- Cartões organizados.
+- Poucos campos por etapa.
+- Indicadores de progresso.
+
+---
+
+# 13. FORMULÁRIOS MAIS BONITOS E ORGANIZADOS
+
+Todos os formulários deverão seguir o mesmo padrão visual.
+
+## PADRÃO
+
+Campos com:
+
+- Bordas suaves.
+- Títulos claros.
+- Ícones apenas quando úteis.
+- Espaçamento adequado.
+- Mensagens de validação.
+- Botões bem posicionados.
+
+## FORMULÁRIOS LONGOS
+
+Dividir em etapas.
+
+Exemplo:
+
+Cadastro de cidadão:
+
+**1. Dados Pessoais**
+
+**2. Localização**
+
+**3. Educação e Trabalho**
+
+**4. Interesses**
+
+**5. Revisão**
+
+Apresentar uma barra de progresso.
+
+Sempre permitir voltar sem perder os dados ainda válidos do formulário.
+
+Não armazenar informações sensíveis permanentemente no navegador para implementar esse recurso.
+
+---
+
+# 14. FUNCIONALIDADES PARA FACILITAR A ROTINA
+
+Adicionar melhorias de usabilidade.
+
+### 14.1. BUSCA GLOBAL
+
+Criar uma busca no topo do sistema.
+
+Permitir encontrar:
+
+- Cidadãos.
+- Atendimentos.
+- Agendamentos.
+- Projetos.
+- Ações.
+- Pesquisas.
+
+Os resultados deverão respeitar as permissões de acesso.
+
+### 14.2. AÇÕES RÁPIDAS
+
+Criar um botão destacado:
+
+**+ Novo**
+
+Ao clicar, abrir:
+
+- Novo Cidadão.
+- Novo Atendimento.
+- Novo Agendamento.
+- Nova Ação.
+- Nova Pesquisa.
+
+### 14.3. NOTIFICAÇÕES INTERNAS
+
+Criar um centro de notificações para informar:
+
+- Próximos atendimentos.
+- Ações programadas.
+- Inscrições pendentes.
+- Encaminhamentos.
+- Alertas administrativos.
+
+### 14.4. ESTADOS VAZIOS
+
+Quando não houver registros, apresentar mensagens amigáveis.
+
+Exemplo:
+
+**Nenhum atendimento encontrado.**
+
+"Os atendimentos registrados aparecerão aqui."
+
+Botão:
+
+**+ Registrar Atendimento**
+
+Não deixar áreas vazias sem orientação.
+
+### 14.5. CONFIRMAÇÕES
+
+Após salvar um registro, mostrar mensagens como:
+
+"Cadastro realizado com sucesso!"
+
+"Atendimento registrado!"
+
+"Agendamento confirmado!"
+
+### 14.6. FILTROS PERSISTENTES NA NAVEGAÇÃO
+
+Ao abrir um registro e retornar à lista, preservar filtros, ordenação e página atual quando tecnicamente apropriado.
+
+### 14.7. CARREGAMENTO
+
+Criar indicadores de carregamento suaves e consistentes.
+
+Utilizar esqueletos visuais nos cartões e tabelas.
+
+Evitar que toda a interface desapareça durante uma consulta.
+
+---
+
+# 15. COMPONENTES PADRONIZADOS
+
+Criar um sistema de design reutilizável.
+
+Componentes obrigatórios:
+
+- AppSidebar.
+- AppHeader.
+- PageHeader.
+- StatsCard.
+- ActionButton.
+- SearchBar.
+- FilterPanel.
+- DataTable.
+- StatusBadge.
+- EmptyState.
+- LoadingSkeleton.
+- ConfirmDialog.
+- FormStepper.
+- CalendarView.
+- CitizenCard.
+- CitizenProfile.
+- InterestCard.
+- ProjectCard.
+- ActionCard.
+- SurveyCard.
+- ReportCard.
+- NotificationCenter.
+
+Todos os módulos deverão utilizar esses componentes, evitando interfaces visualmente diferentes para funções semelhantes.
+
+---
+
+# 16. ORGANIZAÇÃO DAS INFORMAÇÕES
+
+O sistema deverá priorizar clareza visual.
+
+## REGRAS
+
+1. Não exibir informações excessivas em uma única tela.
+2. Organizar conteúdos por prioridade.
+3. Utilizar abas para informações secundárias.
+4. Utilizar filtros recolhíveis.
+5. Manter títulos e botões principais em posições consistentes.
+6. Utilizar tabelas para dados administrativos.
+7. Utilizar cartões para projetos e oportunidades.
+8. Utilizar calendário para datas e horários.
+9. Utilizar gráficos para indicadores.
+10. Utilizar linha do tempo para históricos.
+11. Evitar repetir a mesma informação em vários componentes.
+12. Manter navegação clara entre módulos.
+
+### HIERARQUIA
+
+O usuário deverá entender imediatamente:
+
+- Em qual módulo está.
+- O que pode consultar.
+- Qual a principal ação disponível.
+- Como retornar.
+- Como localizar registros.
+- Como exportar informações.
+
+---
+
+# 17. RESPONSIVIDADE E ACESSIBILIDADE
+
+O sistema deverá funcionar perfeitamente em diferentes tamanhos de tela.
+
+## DESKTOP
+
+- Menu lateral.
+- Cabeçalho.
+- Área central ampla.
+- Grades de indicadores.
+- Tabelas completas.
+
+## TABLET
+
+- Menu recolhível.
+- Cartões adaptados.
+- Tabelas com colunas prioritárias.
+
+## CELULAR
+
+- Menu lateral deslizante.
+- Cartões em coluna.
+- Formulários verticais.
+- Botões grandes.
+- Filtros em painel.
+- Busca acessível.
+
+Evitar rolagem horizontal da página.
+
+As tabelas poderão possuir rolagem interna controlada ou visualização por cartões no celular.
+
+### ACESSIBILIDADE
+
+Garantir:
+
+- Contraste adequado.
+- Navegação por teclado.
+- Indicadores de foco.
+- Rótulos de campos.
+- Mensagens de erro compreensíveis.
+- Botões com nomes acessíveis.
+- Estados não dependentes somente de cor.
+- Compatibilidade com leitores de tela.
+
+Utilizar WCAG 2.2 AA como referência.
+
+---
+
+# 18. ANIMAÇÕES E MICROINTERAÇÕES
+
+Adicionar animações discretas para tornar a experiência agradável.
+
+Exemplos:
+
+- Transição do menu.
+- Abertura de janelas.
+- Mudança de abas.
+- Expansão de filtros.
+- Confirmação de cadastro.
+- Atualização de indicadores.
+- Seleção de cartões.
+
+Duração sugerida:
+
+150 a 250 milissegundos.
+
+Respeitar preferências do usuário para redução de movimento.
+
+Não utilizar animações que prejudiquem o desempenho.
+
+---
+
+# 19. MODO CLARO E MODO ESCURO
+
+Implementar dois temas.
+
+### MODO CLARO
+
+Padrão do sistema.
+
+Fundo suave.
+
+Cartões brancos.
+
+Azul e roxo como destaques.
+
+### MODO ESCURO
+
+Fundo escuro.
+
+Cartões em tons de grafite.
+
+Textos claros.
+
+Cores adaptadas para manter contraste.
+
+Criar alternância no cabeçalho.
+
+O modo escolhido poderá ser salvo como preferência visual do usuário.
+
+---
+
+# 20. REGRAS PARA PRESERVAR FUNCIONALIDADES
+
+Durante a modernização:
+
+- Manter a conexão com o banco.
+- Preservar os cadastros.
+- Preservar a validação de CPF.
+- Preservar os históricos.
+- Preservar os relacionamentos.
+- Preservar as inscrições.
+- Preservar os agendamentos.
+- Preservar os controles de vagas.
+- Preservar as pesquisas.
+- Preservar as exportações.
+- Preservar as permissões.
+- Preservar os relatórios.
+- Preservar as configurações.
+
+Se houver necessidade de alterar contratos de API ou esquema de dados, criar migrações compatíveis e testar as funcionalidades afetadas.
+
+Não substituir operações reais por demonstrações estáticas.
+
+Não criar dados fictícios no banco de produção para preencher o novo design.
+
+---
+
+# 21. ORDEM DE IMPLEMENTAÇÃO DO REDESIGN
+
+Execute as melhorias de maneira organizada.
+
+## FASE 1 — DESIGN SYSTEM
+
+Criar:
+
+- Paleta de cores.
+- Tipografia.
+- Componentes reutilizáveis.
+- Botões.
+- Formulários.
+- Cartões.
+- Tabelas.
+- Etiquetas.
+- Padrões de espaçamento.
+
+## FASE 2 — ESTRUTURA PRINCIPAL
+
+Modernizar:
+
+- Menu lateral.
+- Cabeçalho.
+- Busca global.
+- Perfil do usuário.
+- Navegação.
+- Responsividade.
+
+## FASE 3 — DASHBOARD
+
+Criar:
+
+- Banner de boas-vindas.
+- Indicadores.
+- Agenda do dia.
+- Próximas ações.
+- Gráficos.
+- Atalhos.
+
+## FASE 4 — AGENDA E ATENDIMENTOS
+
+Modernizar:
+
+- Calendário.
+- Lista de agendamentos.
+- Formulário de agendamento.
+- Registro de atendimento.
+- Visualização de horários.
+
+## FASE 5 — PESSOAS
+
+Modernizar:
+
+- Lista de cidadãos.
+- Cadastro.
+- Perfil individual.
+- Histórico.
+- Interesses.
+- Segmentos.
+
+## FASE 6 — PROJETOS E PESQUISAS
+
+Modernizar:
+
+- Projetos.
+- Ações.
+- Inscrições.
+- Pesquisas.
+- Resultados.
+
+## FASE 7 — COMUNICAÇÃO E RELATÓRIOS
+
+Modernizar:
+
+- Central WhatsApp.
+- Campanhas.
+- Relatórios.
+- Inteligência Artificial.
+
+## FASE 8 — PORTAL PÚBLICO
+
+Criar nova experiência para:
+
+- Cadastro.
+- Pesquisas.
+- Agendamentos.
+- Inscrições.
+- Consulta de oportunidades.
+
+## FASE 9 — VALIDAÇÃO
+
+Executar:
+
+- Testes visuais.
+- Testes funcionais.
+- Testes de responsividade.
+- Testes de acessibilidade.
+- Testes de permissões.
+- Testes de persistência.
+- Testes de regressão.
+
+---
+
+# 22. CRITÉRIOS DE QUALIDADE VISUAL
+
+Antes de considerar a modernização concluída, verificar:
+
+### APARÊNCIA
+
+O sistema possui identidade visual moderna e consistente?
+
+Os cartões estão bem distribuídos?
+
+Os gráficos são legíveis?
+
+Os formulários são agradáveis?
+
+As tabelas estão organizadas?
+
+### ORGANIZAÇÃO
+
+Os menus são intuitivos?
+
+As informações estão agrupadas corretamente?
+
+O usuário encontra as principais funções facilmente?
+
+Há funcionalidades duplicadas?
+
+### USABILIDADE
+
+É fácil cadastrar uma pessoa?
+
+É fácil registrar um atendimento?
+
+É fácil localizar interessados em dança?
+
+É fácil consultar a agenda?
+
+É fácil criar uma oficina?
+
+É fácil exportar relatórios?
+
+### MOBILE
+
+O sistema funciona corretamente no celular?
+
+Os botões são acessíveis?
+
+Os textos são legíveis?
+
+A navegação está organizada?
+
+### FUNCIONALIDADE
+
+As operações continuam conectadas ao banco?
+
+Os dados permanecem salvos?
+
+Os relatórios funcionam?
+
+As permissões continuam sendo respeitadas?
+
+---
+
+# 23. RESULTADO FINAL ESPERADO
+
+O SEJUVIR DIGITAL deverá possuir a aparência de uma plataforma moderna e profissional de gestão, com a simplicidade de navegação de aplicativos de agendamento e uma identidade visual especialmente desenvolvida para a juventude.
+
+### EXPERIÊNCIA DO ADMINISTRADOR
+
+Ao entrar no sistema, o administrador deverá encontrar:
+
+- Um dashboard visualmente bonito.
+- Indicadores claros.
+- Agenda organizada.
+- Ações programadas.
+- Acesso rápido aos cadastros.
+- Informações estatísticas.
+- Ferramentas intuitivas.
+
+### EXPERIÊNCIA DO ATENDENTE
+
+O atendente deverá conseguir:
+
+- Localizar cidadãos rapidamente.
+- Realizar cadastros.
+- Registrar atendimentos.
+- Agendar serviços.
+- Consultar históricos.
+- Verificar participações.
+
+### EXPERIÊNCIA DO CIDADÃO
+
+O cidadão deverá conseguir:
+
+- Cadastrar-se.
+- Informar seus interesses.
+- Responder pesquisas.
+- Consultar oportunidades.
+- Inscrever-se em ações.
+- Agendar atendimentos.
+
+Tudo por meio de uma interface simples, moderna e adaptada ao celular.
+
+---
+
+# INSTRUÇÃO FINAL
+
+Você deverá atuar como um especialista sênior em UX/UI, design de produtos digitais e desenvolvimento full stack.
+
+Modernize o SEJUVIR DIGITAL com padrão visual de software profissional.
+
+Utilize como referência conceitual a simplicidade, a organização e a experiência de agendamento do Agendou, mas crie uma identidade visual própria, mais jovem e adequada à Secretaria Municipal de Juventude e Igualdade Racial.
+
+**NÃO QUERO APENAS TROCAR CORES.**
+
+Quero uma verdadeira reorganização da experiência do usuário.
+
+Melhore:
+
+- A navegação.
+- A disposição das informações.
+- A aparência dos formulários.
+- A experiência de agendamento.
+- O dashboard.
+- As tabelas.
+- Os gráficos.
+- Os cadastros.
+- A experiência mobile.
+- O portal público.
+- Os atalhos.
+- Os filtros.
+- A usabilidade.
+
+**NÃO QUERO UM SISTEMA VISUALMENTE POLUÍDO.**
+
+Priorize espaços bem distribuídos, elementos consistentes e navegação intuitiva.
+
+**NÃO QUERO QUE AS FUNCIONALIDADES EXISTENTES SEJAM APAGADAS.**
+
+Mantenha o banco de dados, as regras e as integrações já implementadas.
+
+Primeiro analise o projeto atual, identifique os componentes que precisam de modernização e implemente o novo design system.
+
+Depois, atualize o layout principal, o menu e o dashboard.
+
+Continue modernizando os demais módulos de acordo com a sequência definida, realizando testes de regressão.
+
+**O RESULTADO DEVERÁ SER UM SISTEMA BONITO, JOVEM, MODERNO, ORGANIZADO, INTELIGENTE E REALMENTE FUNCIONAL.**

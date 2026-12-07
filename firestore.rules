@@ -1,0 +1,509 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function hasFieldEq(data, key, val) {
+      return key in data && data[key] == val;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return request.auth != null && (
+        request.auth.uid == 'ioAZoBH0QybRDtcAswdDFcgkSwr2' ||
+        (request.auth.token.email_verified == true && request.auth.token.email == 'paulo.marteus@gmail.com')
+      );
+    }
+
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.uid == 'ioAZoBH0QybRDtcAswdDFcgkSwr2' ||
+        (request.auth.token.email_verified == true && (
+          request.auth.token.email == 'paulo.marteus@gmail.com' ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        ))
+      );
+    }
+
+    function isRecruiter() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'recruiter';
+    }
+
+    function optStr(v, maxLen) {
+      let val = v;
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function optS(d, k, maxLen) {
+      let v = d.get(k, null);
+      return v == null || (v is string && v.size() <= maxLen);
+    }
+
+    function optD(d, k) {
+      let v = d.get(k, null);
+      return v == null || v is timestamp || (v is string && v.size() <= 64);
+    }
+
+    function optN(d, k) {
+      let v = d.get(k, null);
+      return v == null || v is number;
+    }
+
+    function optB(d, k) {
+      let v = d.get(k, null);
+      return v == null || v is bool;
+    }
+
+    function optDate(v) {
+      let val = v;
+      return val == null || val is timestamp || (val is string && val.size() <= 64);
+    }
+
+    function optNum(v) {
+      let val = v;
+      return val == null || val is number;
+    }
+
+    function optList(v, maxItems) {
+      let val = v;
+      return val == null || (val is list && val.size() <= maxItems);
+    }
+
+    function optStrList(v, maxItems) {
+      let val = v;
+      return val == null || (val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string));
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['uid', 'email', 'role']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'created_at']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() > 3 && data.email.size() <= 255 &&
+        data.role == 'admin' &&
+        optDate(data.get('created_at', null));
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'name', 'role']) &&
+        data.keys().hasOnly([
+          'id', 'uid', 'email', 'name', 'role', 'avatar_url', 'headline',
+          'representative_name', 'phone', 'cnpj', 'segment',
+          'force_password_change', 'password_reset_required_at',
+          'created_at', 'updated_at'
+        ]) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() > 3 && data.email.size() <= 255 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 200 &&
+        data.role in ['candidate', 'recruiter', 'admin'] &&
+        optN(data, 'id') &&
+        optB(data, 'force_password_change') &&
+        optS(data, 'avatar_url', 450000) &&
+        optS(data, 'headline', 300) &&
+        optS(data, 'representative_name', 200) &&
+        optS(data, 'phone', 60) &&
+        optS(data, 'cnpj', 40) &&
+        optS(data, 'segment', 150) &&
+        optD(data, 'created_at') &&
+        optD(data, 'updated_at') &&
+        optD(data, 'password_reset_required_at');
+    }
+
+    function isValidProfile(data) {
+      return data.keys().hasAll(['full_name', 'title', 'email']) &&
+        data.keys().hasOnly([
+          'id', 'user_id', 'ownerUid', 'full_name', 'title', 'bio', 'location', 'phone', 'email',
+          'area', 'neighborhood', 'street', 'address_number', 'city', 'state', 'zip_code',
+          'birth_date', 'marital_status', 'cnh', 'shift_preference', 'availability', 'seniority',
+          'skills', 'experiences', 'education', 'courses', 'languages', 'photo_url',
+          'resume_pdf_url', 'resume_pdf_filename', 'resume_pdf_size', 'resume_pdf_enabled',
+          'resume_pdf_consent', 'whatsapp_authorized', 'email_authorized', 'created_at', 'updated_at', 'synced_at'
+        ]) &&
+        data.full_name is string && data.full_name.size() >= 1 && data.full_name.size() <= 200 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 255 &&
+        (data.get('ownerUid', null) == null || isValidId(data.ownerUid)) &&
+        optN(data, 'id') &&
+        optN(data, 'user_id') &&
+        optN(data, 'resume_pdf_size') &&
+        optS(data, 'bio', 4000) &&
+        optS(data, 'location', 200) &&
+        optS(data, 'phone', 60) &&
+        optS(data, 'area', 150) &&
+        optS(data, 'neighborhood', 150) &&
+        optS(data, 'street', 200) &&
+        optS(data, 'address_number', 50) &&
+        optS(data, 'city', 120) &&
+        optS(data, 'state', 40) &&
+        optS(data, 'zip_code', 25) &&
+        optS(data, 'birth_date', 40) &&
+        optS(data, 'marital_status', 50) &&
+        optS(data, 'cnh', 40) &&
+        optS(data, 'shift_preference', 100) &&
+        optS(data, 'availability', 60) &&
+        optS(data, 'seniority', 60) &&
+        optS(data, 'photo_url', 450000) &&
+        optS(data, 'resume_pdf_url', 450000) &&
+        optS(data, 'resume_pdf_filename', 255) &&
+        optStrList(data.get('skills', null), 40) &&
+        optList(data.get('experiences', null), 30) &&
+        optList(data.get('education', null), 20) &&
+        optList(data.get('courses', null), 30) &&
+        optList(data.get('languages', null), 15) &&
+        optB(data, 'resume_pdf_enabled') &&
+        optB(data, 'resume_pdf_consent') &&
+        optB(data, 'whatsapp_authorized') &&
+        optB(data, 'email_authorized') &&
+        optD(data, 'created_at') &&
+        optD(data, 'updated_at') &&
+        optD(data, 'synced_at');
+    }
+
+    function isValidJobRequest(data) {
+      return data.keys().hasAll(['company_name', 'title', 'description', 'status']) &&
+        data.keys().hasOnly([
+          'id', 'recruiter_id', 'ownerUid', 'created_by_uid', 'created_by_role',
+          'company_name', 'title', 'description',
+          'requirements', 'salary_range', 'location', 'modality', 'status',
+          'professional_area', 'opportunity_type', 'vacancy_count', 'experience_required',
+          'education_required', 'city', 'state', 'neighborhood', 'address', 'address_number', 'address_complement', 'work_days',
+          'schedule_info', 'workload', 'salary_type', 'salary_periodicity', 'benefits',
+          'deadline', 'deadline_type', 'start_forecast', 'whatsapp_contact', 'email_contact',
+          'image_url', 'show_salary', 'paused_by_admin', 'pause_reason', 'paused_at',
+          'created_at', 'updated_at', 'deleted_at', 'synced_at'
+        ]) &&
+        data.company_name is string && data.company_name.size() >= 1 && data.company_name.size() <= 200 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 8000 &&
+        data.status in ['rascunho', 'publicada', 'aberta', 'pausada', 'encerrada', 'excluida'] &&
+        (data.get('ownerUid', null) == null || isValidId(data.ownerUid)) &&
+        (data.get('created_by_uid', null) == null || isValidId(data.created_by_uid)) &&
+        (data.get('created_by_role', null) == null || data.created_by_role in ['admin', 'recruiter']) &&
+        optN(data, 'id') &&
+        optN(data, 'recruiter_id') &&
+        optStrList(data.get('requirements', null), 40) &&
+        (data.get('modality', null) == null || data.modality in ['presencial', 'hibrido', 'remoto']) &&
+        (data.get('vacancy_count', null) == null || (data.vacancy_count is number && data.vacancy_count >= 1 && data.vacancy_count <= 9999)) &&
+        optB(data, 'show_salary') &&
+        optB(data, 'paused_by_admin') &&
+        optS(data, 'city', 120) &&
+        optS(data, 'state', 40) &&
+        optS(data, 'neighborhood', 150) &&
+        optS(data, 'address', 255) &&
+        optS(data, 'address_number', 50) &&
+        optS(data, 'address_complement', 150) &&
+        optS(data, 'benefits', 2000) &&
+        optS(data, 'image_url', 450000) &&
+        optS(data, 'pause_reason', 500) &&
+        optD(data, 'created_at') &&
+        optD(data, 'updated_at') &&
+        optD(data, 'deleted_at') &&
+        (!(data.status in ['publicada', 'aberta']) || data.get('deleted_at', null) == null);
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll(['job_id', 'job_doc_id', 'ownerUid', 'status']) &&
+        data.keys().hasOnly([
+          'id', 'job_id', 'job_doc_id', 'jobOwnerUid', 'candidate_id', 'ownerUid',
+          'profile_id', 'profile_doc_id', 'status', 'notes', 'candidate_name',
+          'candidate_email', 'candidate_phone', 'job_title', 'company_name',
+          'applied_at', 'updated_at', 'withdrawn_at', 'synced_at'
+        ]) &&
+        data.job_id is number &&
+        isValidId(data.job_doc_id) &&
+        isValidId(data.ownerUid) &&
+        (data.get('jobOwnerUid', null) == null || isValidId(data.jobOwnerUid)) &&
+        (data.get('profile_doc_id', null) == null || isValidId(data.profile_doc_id)) &&
+        data.status in [
+          'Recebida', 'Em análise', 'Selecionado para contato',
+          'Processo concluído', 'Não selecionado', 'Retirada pelo candidato'
+        ] &&
+        optNum(data.get('id', null)) &&
+        optNum(data.get('candidate_id', null)) &&
+        optNum(data.get('profile_id', null)) &&
+        optStr(data.get('notes', null), 2000) &&
+        optStr(data.get('candidate_name', null), 200) &&
+        optStr(data.get('candidate_email', null), 255) &&
+        optStr(data.get('candidate_phone', null), 60) &&
+        optStr(data.get('job_title', null), 200) &&
+        optStr(data.get('company_name', null), 200) &&
+        optDate(data.get('applied_at', null)) &&
+        optDate(data.get('updated_at', null)) &&
+        optDate(data.get('withdrawn_at', null)) &&
+        optDate(data.get('synced_at', null));
+    }
+
+    function isValidPublicStats(data) {
+      return data.keys().hasAll(['total_profiles']) &&
+        data.keys().hasOnly([
+          'total_profiles', 'total_jobs', 'total_applications', 'total_hired', 'top_skills', 'updated_at'
+        ]) &&
+        data.total_profiles is number && data.total_profiles >= 0 &&
+        optNum(data.get('total_jobs', null)) &&
+        optNum(data.get('total_applications', null)) &&
+        optNum(data.get('total_hired', null)) &&
+        optList(data.get('top_skills', null), 20) &&
+        optDate(data.get('updated_at', null));
+    }
+
+    function isValidHeartbeat(data) {
+      return data.keys().hasAll(['message', 'status']) &&
+        data.keys().hasOnly(['ping_type', 'message', 'status', 'last_check', 'timestamp', 'synced_at']) &&
+        optStr(data.get('ping_type', null), 100) &&
+        data.message is string && data.message.size() <= 500 &&
+        data.status is string && data.status.size() <= 50 &&
+        optDate(data.get('last_check', null)) &&
+        optDate(data.get('timestamp', null)) &&
+        optDate(data.get('synced_at', null));
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['action', 'performed_by_uid', 'created_at']) &&
+        data.keys().hasOnly([
+          'action', 'target_uid', 'target_email', 'target_name',
+          'performed_by_uid', 'performed_by_email', 'notes', 'created_at'
+        ]) &&
+        data.action in ['password_reset_email', 'temporary_password_set', 'company_password_reset', 'job_admin_pause', 'job_admin_release'] &&
+        isValidId(data.performed_by_uid) &&
+        (data.get('target_uid', null) == null || isValidId(data.target_uid)) &&
+        optS(data, 'target_email', 255) &&
+        optS(data, 'target_name', 200) &&
+        optS(data, 'performed_by_email', 255) &&
+        optS(data, 'notes', 500) &&
+        optD(data, 'created_at');
+    }
+
+    function isJobAcceptingApplications(jobDocId) {
+      return exists(/databases/$(database)/documents/job_requests/$(jobDocId)) &&
+        get(/databases/$(database)/documents/job_requests/$(jobDocId)).data.status in ['publicada', 'aberta'] &&
+        get(/databases/$(database)/documents/job_requests/$(jobDocId)).data.get('deleted_at', null) == null;
+    }
+
+    // 4. Collection Rules
+    match /test/{docId} {
+      allow get: if isValidId(docId);
+    }
+
+    match /public_stats/{statId} {
+      allow get: if isValidId(statId) && statId == 'summary';
+      allow create, update: if isValidId(statId) && statId == 'summary' && isAdmin() && isValidPublicStats(incoming());
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && ((isEmailVerified() && request.auth.uid == userId) || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isValidId(userId) && isAdmin() && isValidAdmin(incoming());
+      allow delete: if isValidId(userId) && isBootstrappedAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (
+        isOwner(userId) ||
+        isAdmin() ||
+        (isEmailVerified() && hasFieldEq(existing(), 'email', request.auth.token.email))
+      );
+      allow list: if (
+        isAdmin() ||
+        (isSignedIn() && hasFieldEq(existing(), 'uid', request.auth.uid)) ||
+        (isEmailVerified() && hasFieldEq(existing(), 'email', request.auth.token.email))
+      );
+      allow create: if isSignedIn() && isValidId(userId) && isValidUser(incoming()) && (
+        isAdmin() || (
+          isOwner(userId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().role in ['candidate', 'recruiter'] &&
+          incoming().get('force_password_change', false) == false &&
+          incoming().created_at == request.time &&
+          incoming().updated_at == request.time
+        )
+      );
+      allow update: if isSignedIn() && isValidId(userId) && isValidUser(incoming()) && (
+        isAdmin() || (
+          isOwner(userId) &&
+          (
+            (!('uid' in existing()) && incoming().uid == request.auth.uid) ||
+            (hasFieldEq(existing(), 'uid', request.auth.uid) && incoming().uid == existing().uid)
+          ) &&
+          (
+            incoming().role == existing().role ||
+            (existing().role == 'candidate' && incoming().role == 'recruiter')
+          ) &&
+          incoming().get('force_password_change', false) == false &&
+          incoming().updated_at == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'uid', 'role', 'name', 'avatar_url', 'headline', 'representative_name',
+            'phone', 'cnpj', 'segment', 'force_password_change', 'updated_at'
+          ])
+        )
+      );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /profiles/{profileId} {
+      allow get: if isSignedIn() && isValidId(profileId) && (
+        isAdmin() ||
+        isRecruiter() ||
+        hasFieldEq(existing(), 'ownerUid', request.auth.uid) ||
+        (isEmailVerified() && hasFieldEq(existing(), 'email', request.auth.token.email))
+      );
+      allow list: if isSignedIn() && (
+        isAdmin() ||
+        isRecruiter() ||
+        hasFieldEq(existing(), 'ownerUid', request.auth.uid) ||
+        (isEmailVerified() && hasFieldEq(existing(), 'email', request.auth.token.email))
+      );
+      allow create: if isSignedIn() && isValidId(profileId) && isValidProfile(incoming()) && (
+        isAdmin() || (
+          incoming().ownerUid == request.auth.uid &&
+          incoming().created_at == request.time &&
+          incoming().updated_at == request.time
+        )
+      );
+      allow update: if isSignedIn() && isValidId(profileId) && isValidProfile(incoming()) && (
+        isAdmin() || (
+          (hasFieldEq(existing(), 'ownerUid', request.auth.uid) || (isEmailVerified() && hasFieldEq(existing(), 'email', request.auth.token.email))) &&
+          incoming().ownerUid == request.auth.uid &&
+          incoming().updated_at == request.time &&
+          !incoming().diff(existing()).affectedKeys().hasAny(['id', 'user_id', 'created_at'])
+        )
+      );
+      allow delete: if isSignedIn() && isValidId(profileId) && (
+        isAdmin() || hasFieldEq(existing(), 'ownerUid', request.auth.uid)
+      );
+    }
+
+    match /job_requests/{jobId} {
+      allow get: if isValidId(jobId) && (
+        (existing().status in ['publicada', 'aberta', 'pausada', 'encerrada'] && (!('deleted_at' in existing()) || existing().deleted_at == null)) ||
+        (isSignedIn() && (isAdmin() || hasFieldEq(existing(), 'ownerUid', request.auth.uid)))
+      );
+      allow list: if (
+        existing().status in ['publicada', 'aberta'] ||
+        (isSignedIn() && (isAdmin() || hasFieldEq(existing(), 'ownerUid', request.auth.uid)))
+      );
+      allow create: if isSignedIn() && isValidId(jobId) && isValidJobRequest(request.resource.data) && (
+        (
+          isAdmin() &&
+          request.resource.data.get('created_by_uid', request.auth.uid) == request.auth.uid &&
+          request.resource.data.get('created_by_role', 'admin') == 'admin' &&
+          request.resource.data.created_at == request.time &&
+          request.resource.data.updated_at == request.time
+        ) || (
+          isRecruiter() &&
+          request.resource.data.ownerUid == request.auth.uid &&
+          request.resource.data.get('created_by_uid', request.auth.uid) == request.auth.uid &&
+          request.resource.data.get('created_by_role', 'recruiter') == 'recruiter' &&
+          request.resource.data.get('paused_by_admin', false) == false &&
+          request.resource.data.get('pause_reason', null) == null &&
+          request.resource.data.created_at == request.time &&
+          request.resource.data.updated_at == request.time
+        )
+      );
+      allow update: if isSignedIn() && isValidId(jobId) && isValidJobRequest(request.resource.data) && (
+        (
+          isAdmin() &&
+          (!('created_by_uid' in existing()) || existing().created_by_uid == null || request.resource.data.get('created_by_uid', null) == existing().created_by_uid) &&
+          (!('created_by_role' in existing()) || existing().created_by_role == null || request.resource.data.get('created_by_role', null) == existing().created_by_role)
+        ) || (
+          isRecruiter() &&
+          existing().get('ownerUid', null) == request.auth.uid &&
+          request.resource.data.ownerUid == existing().ownerUid &&
+          existing().status != 'excluida' &&
+          (!existing().get('paused_by_admin', false) || request.resource.data.status == existing().status) &&
+          request.resource.data.updated_at == request.time &&
+          !request.resource.data.diff(existing()).affectedKeys().hasAny([
+            'id', 'recruiter_id', 'ownerUid', 'created_by_uid', 'created_by_role', 'created_at', 'paused_by_admin', 'pause_reason'
+          ])
+        )
+      );
+      allow delete: if isSignedIn() && isValidId(jobId) && (
+        isAdmin() || (isRecruiter() && hasFieldEq(existing(), 'ownerUid', request.auth.uid))
+      );
+    }
+
+    match /applications/{applicationId} {
+      allow get: if isSignedIn() && isValidId(applicationId) && (
+        isAdmin() ||
+        hasFieldEq(existing(), 'ownerUid', request.auth.uid) ||
+        hasFieldEq(existing(), 'jobOwnerUid', request.auth.uid)
+      );
+      allow list: if isSignedIn() && (
+        isAdmin() ||
+        hasFieldEq(existing(), 'ownerUid', request.auth.uid) ||
+        hasFieldEq(existing(), 'jobOwnerUid', request.auth.uid)
+      );
+      allow create: if isSignedIn() && isValidId(applicationId) && isValidApplication(incoming()) && (
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'Recebida' &&
+        incoming().applied_at == request.time &&
+        incoming().updated_at == request.time &&
+        isJobAcceptingApplications(incoming().job_doc_id)
+      );
+      allow update: if isSignedIn() && isValidId(applicationId) && isValidApplication(incoming()) && (
+        isAdmin() || (
+          hasFieldEq(existing(), 'jobOwnerUid', request.auth.uid) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().job_id == existing().job_id &&
+          incoming().job_doc_id == existing().job_doc_id &&
+          existing().status != 'Retirada pelo candidato' &&
+          incoming().updated_at == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updated_at'])
+        ) || (
+          hasFieldEq(existing(), 'ownerUid', request.auth.uid) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().job_id == existing().job_id &&
+          incoming().job_doc_id == existing().job_doc_id &&
+          existing().status != 'Retirada pelo candidato' &&
+          incoming().status == 'Retirada pelo candidato' &&
+          incoming().updated_at == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'withdrawn_at', 'updated_at'])
+        )
+      );
+      allow delete: if isSignedIn() && isValidId(applicationId) && isAdmin();
+    }
+
+    match /admin_audit_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) &&
+        incoming().performed_by_uid == request.auth.uid &&
+        incoming().created_at == request.time;
+    }
+
+    match /system_heartbeats/{heartbeatId} {
+      allow get: if isValidId(heartbeatId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(heartbeatId) && isAdmin() && isValidHeartbeat(incoming());
+      allow delete: if isValidId(heartbeatId) && isAdmin();
+    }
+  }
+}

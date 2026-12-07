@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Administrador autorizado da SEJUVIR Carutapera",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 255 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "created_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Usuário autenticado do sistema JUVrrículo (candidato, empresa recrutadora ou administrador)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "ID numérico legado do usuário" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "UID do Firebase Auth" },
+        "email": { "type": "string", "format": "email", "maxLength": 255 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["candidate", "recruiter", "admin"] },
+        "avatar_url": { "type": "string", "maxLength": 450000 },
+        "headline": { "type": "string", "maxLength": 300 },
+        "representative_name": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "cnpj": { "type": "string", "maxLength": 40 },
+        "segment": { "type": "string", "maxLength": 150 },
+        "force_password_change": { "type": "boolean" },
+        "password_reset_required_at": { "type": "string", "maxLength": 64 },
+        "created_at": { "type": "string", "maxLength": 64 },
+        "updated_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "name", "role"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Currículo do jovem candidato no Banco de Talentos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "user_id": { "type": "number" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "full_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "bio": { "type": "string", "maxLength": 4000 },
+        "location": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "format": "email", "maxLength": 255 },
+        "area": { "type": "string", "maxLength": 150 },
+        "neighborhood": { "type": "string", "maxLength": 150 },
+        "street": { "type": "string", "maxLength": 200 },
+        "address_number": { "type": "string", "maxLength": 50 },
+        "city": { "type": "string", "maxLength": 120 },
+        "state": { "type": "string", "maxLength": 40 },
+        "zip_code": { "type": "string", "maxLength": 25 },
+        "birth_date": { "type": "string", "maxLength": 40 },
+        "marital_status": { "type": "string", "maxLength": 50 },
+        "cnh": { "type": "string", "maxLength": 40 },
+        "shift_preference": { "type": "string", "maxLength": 100 },
+        "availability": { "type": "string", "maxLength": 60 },
+        "seniority": { "type": "string", "maxLength": 60 },
+        "skills": { "type": "array" },
+        "experiences": { "type": "array" },
+        "education": { "type": "array" },
+        "courses": { "type": "array" },
+        "languages": { "type": "array" },
+        "photo_url": { "type": "string", "maxLength": 450000 },
+        "resume_pdf_url": { "type": "string", "maxLength": 450000 },
+        "resume_pdf_filename": { "type": "string", "maxLength": 255 },
+        "resume_pdf_size": { "type": "number" },
+        "resume_pdf_enabled": { "type": "boolean" },
+        "resume_pdf_consent": { "type": "boolean" },
+        "whatsapp_authorized": { "type": "boolean" },
+        "email_authorized": { "type": "boolean" },
+        "created_at": { "type": "string", "maxLength": 64 },
+        "updated_at": { "type": "string", "maxLength": 64 },
+        "synced_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["full_name", "title", "email"]
+    },
+    "JobRequest": {
+      "title": "JobRequest",
+      "description": "Vaga ou oportunidade publicada no Mural de Vagas",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "recruiter_id": { "type": "number" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "created_by_uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "created_by_role": { "type": "string", "enum": ["admin", "recruiter"] },
+        "company_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "requirements": { "type": "array" },
+        "salary_range": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 200 },
+        "modality": { "type": "string", "enum": ["presencial", "hibrido", "remoto"] },
+        "status": { "type": "string", "enum": ["rascunho", "publicada", "aberta", "pausada", "encerrada", "excluida"] },
+        "professional_area": { "type": "string", "maxLength": 150 },
+        "opportunity_type": { "type": "string", "maxLength": 100 },
+        "vacancy_count": { "type": "number" },
+        "experience_required": { "type": "string", "maxLength": 120 },
+        "education_required": { "type": "string", "maxLength": 150 },
+        "city": { "type": "string", "maxLength": 120 },
+        "state": { "type": "string", "maxLength": 40 },
+        "neighborhood": { "type": "string", "maxLength": 150 },
+        "address": { "type": "string", "maxLength": 255 },
+        "address_number": { "type": "string", "maxLength": 50 },
+        "address_complement": { "type": "string", "maxLength": 150 },
+        "work_days": { "type": "string", "maxLength": 150 },
+        "schedule_info": { "type": "string", "maxLength": 150 },
+        "workload": { "type": "string", "maxLength": 100 },
+        "salary_type": { "type": "string", "maxLength": 50 },
+        "salary_periodicity": { "type": "string", "maxLength": 50 },
+        "benefits": { "type": "string", "maxLength": 2000 },
+        "deadline": { "type": "string", "maxLength": 64 },
+        "deadline_type": { "type": "string", "maxLength": 50 },
+        "start_forecast": { "type": "string", "maxLength": 100 },
+        "whatsapp_contact": { "type": "string", "maxLength": 60 },
+        "email_contact": { "type": "string", "maxLength": 255 },
+        "image_url": { "type": "string", "maxLength": 450000 },
+        "show_salary": { "type": "boolean" },
+        "paused_by_admin": { "type": "boolean" },
+        "pause_reason": { "type": "string", "maxLength": 500 },
+        "paused_at": { "type": "string", "maxLength": 64 },
+        "created_at": { "type": "string", "maxLength": 64 },
+        "updated_at": { "type": "string", "maxLength": 64 },
+        "deleted_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["company_name", "title", "description", "status"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Candidatura de jovem a uma vaga publicada",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "job_id": { "type": "number" },
+        "job_doc_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "candidate_id": { "type": "number" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profile_id": { "type": "number" },
+        "profile_doc_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Recebida",
+            "Em análise",
+            "Selecionado para contato",
+            "Processo concluído",
+            "Não selecionado",
+            "Retirada pelo candidato"
+          ]
+        },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "candidate_name": { "type": "string", "maxLength": 200 },
+        "candidate_email": { "type": "string", "maxLength": 255 },
+        "candidate_phone": { "type": "string", "maxLength": 60 },
+        "job_title": { "type": "string", "maxLength": 200 },
+        "company_name": { "type": "string", "maxLength": 200 },
+        "applied_at": { "type": "string", "maxLength": 64 },
+        "updated_at": { "type": "string", "maxLength": 64 },
+        "withdrawn_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["job_id", "job_doc_id", "ownerUid", "status"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Registro administrativo de auditoria sem exposição de senhas ou tokens",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["password_reset_email", "temporary_password_set", "company_password_reset", "job_admin_pause", "job_admin_release"] },
+        "target_uid": { "type": "string", "maxLength": 128 },
+        "target_email": { "type": "string", "maxLength": 255 },
+        "target_name": { "type": "string", "maxLength": 200 },
+        "performed_by_uid": { "type": "string", "maxLength": 128 },
+        "performed_by_email": { "type": "string", "maxLength": 255 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "created_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["action", "performed_by_uid", "created_at"]
+    },
+    "PublicStats": {
+      "title": "PublicStats",
+      "description": "Contadores públicos agregados sem dados pessoais (PII)",
+      "type": "object",
+      "properties": {
+        "total_profiles": { "type": "number" },
+        "total_jobs": { "type": "number" },
+        "total_applications": { "type": "number" },
+        "total_hired": { "type": "number" },
+        "top_skills": { "type": "array" },
+        "updated_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["total_profiles"]
+    },
+    "Heartbeat": {
+      "title": "Heartbeat",
+      "description": "Registro administrativo de monitoramento Firestore",
+      "type": "object",
+      "properties": {
+        "ping_type": { "type": "string", "maxLength": 100 },
+        "message": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "maxLength": 50 },
+        "last_check": { "type": "string", "maxLength": 64 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "synced_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["message", "status"]
+    },
+    "TestConnection": {
+      "title": "TestConnection",
+      "description": "Documento de verificação de conectividade inicial",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Administradores autorizados da SEJUVIR"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Contas de usuários (candidatos, empresas e administradores)"
+    },
+    "/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Currículos dos candidatos (inclui os 40 currículos existentes)"
+    },
+    "/job_requests/{jobId}": {
+      "schema": { "$ref": "#/entities/JobRequest" },
+      "description": "Vagas publicadas e gerenciadas pelas empresas e SEJUVIR"
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Candidaturas enviadas para as vagas"
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Auditoria administrativa de redefinições de senha e intervenções em vagas"
+    },
+    "/public_stats/{statId}": {
+      "schema": { "$ref": "#/entities/PublicStats" },
+      "description": "Métricas públicas agregadas sem exposição de dados pessoais"
+    },
+    "/system_heartbeats/{heartbeatId}": {
+      "schema": { "$ref": "#/entities/Heartbeat" },
+      "description": "Logs operacionais administrativos"
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/TestConnection" },
+      "description": "Documento de teste de conexão inicial"
+    }
+  }
+}
